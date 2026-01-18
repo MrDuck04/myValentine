@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>myValentine</title>
+    
+</head>
+<body class="bg-amber-100 grid h-56 text-center justify-center">
+        
+        <h3 class=" bg-purple-200 *
+                        text-4xl 
+                        font-bold 
+                        p-8
+                        "
+        >Will you be my Valentine?
+    </h3>
+
+    <div class="">
+       <a href="congrats.html"> <button
+        
+      id="yesBtn"
+      class="px-6 py-3 bg-green-600 text-white text-lg rounded-lg
+             transition-all duration-300 ease-in-out">
+      Yes
+    </button>
+    </a>
+        <button
+      id="noBtn"
+      class="px-6 py-3 bg-red-600 text-white text-lg rounded-lg
+             transition-all duration-300 ease-in-out">
+      No
+    </button>
+    </div>
+        
+        <div class=" flex w-1/2">
+            <img src="./assets/valentine-1.gif" alt="dudu-holding-flowers" />
+            <img src="./assets/valentine-2.gif" alt="dudu-holding-flowers" />
+            
+        </div> 
+        
+     <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const container = document.getElementById("container");
+
+    let yesScale = 1;
+    let noScale = 1;
+
+    noBtn.addEventListener("click", () => {
+      // Grow Yes / shrink No
+      yesScale += 0.15;
+      noScale -= 0.15;
+
+      yesBtn.style.transform = `scale(${yesScale})`;
+      noBtn.style.transform = `scale(${noScale})`;
+
+      // When No is small enough → remove it
+      if (noScale <= 0.4) {
+        noBtn.classList.add("hidden");
+
+        // Reset layout so Yes is the only element
+        yesBtn.style.transform = "scale(1)";
+        yesBtn.classList.add("w-full");
+        container.classList.add("justify-center");
+      }
+    });
+  </script>
+  <div
+    id="success"
+    class="hidden flex flex-col items-center text-center bg-white p-8 rounded-xl shadow-lg max-w-sm mx-4"
+  >
+    <!-- Placeholder Image -->
+    <div class="w-32 h-32 bg-gray-200 rounded-lg mb-6 flex items-center justify-center">
+      <span class="text-gray-500 text-sm">Image</span>
+    </div>
+
+    <h2 class="text-2xl font-bold mb-2">Congratulations!</h2>
+    <p class="text-gray-600">
+      You chose the correct option.
+    </p>
+  </div>
+
+
+</body>
+</html>
